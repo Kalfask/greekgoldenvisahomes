@@ -12,9 +12,4 @@ class AgoraApplicationIT {
 	void contextLoads() {
 	}
 
-	@Test
-	void deliberatelyFails() {
-		org.assertj.core.api.Assertions.assertThat(1).isEqualTo(2);
-	}
-
 }
