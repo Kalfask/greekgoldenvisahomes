@@ -1,6 +1,8 @@
 services:
   postgres:
     image: postgis/postgis:16-3.5
+    labels:
+      org.springframework.boot.service-connection: postgres
     environment:
       POSTGRES_DB: agora
       POSTGRES_USER: agora
