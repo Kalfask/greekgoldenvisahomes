@@ -82,10 +82,10 @@
 ## 7. Τεχνικές αποφάσεις (ADR)
 
 - [x] 🧑‍💻 ADR-0001 Modular monolith με Spring Modulith (accepted 11 Δεκ 2026, `docs/adr/0001-modular-monolith.md`)
-- [ ] 🧑‍💻 ADR-0002 **RabbitMQ για ασύγχρονα events μεταξύ api και worker· αφαίρεση του JobRunr** (πρόταση στο handbook, κεφ. 14· η απόφαση εφαρμόζεται ήδη στο design v2, μένει το κείμενο στο `docs/adr/`)
+- [x] 🧑‍💻 ADR-0002 **RabbitMQ για ασύγχρονα events μεταξύ api και worker· αφαίρεση του JobRunr** (accepted 11 Δεκ 2026, `docs/adr/0002-rabbitmq-events-shedlock.md`)
 - [ ] 🧑‍💻 ADR-0003 Ζώνες ως λίστα δήμων ανά ruleset
 - [ ] 🧑‍💻 ADR-0004 IDs: UUIDv7 που δημιουργούνται στο domain
-- [ ] 🧑‍💻 ADR-0005 Build tool: Maven
+- [x] 🧑‍💻 ADR-0005 Build tool: Maven (accepted 11 Δεκ 2026, `docs/adr/0005-maven.md`)
 - [ ] 🧑‍💻 ADR-0006 Hosting: AWS (EC2, RDS PostgreSQL/PostGIS, S3/CloudFront, SES) στο eu-central-1
 - [x] 🧑‍💻 Ενημέρωση draw.io για RabbitMQ: design v2, σελίδες 02–03 (profiles), 06 (events), 07 και 16 (deployment, CI/CD)· τα παλιά app-flow/cicd αντικαταστάθηκαν (11 Δεκ 2026)
 
