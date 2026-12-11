@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Agora · Οδηγός ανάγνωσης τεκμηρίωσης</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1f24; font-size: 10.5pt; line-height: 1.45; }
+  h1 { font-size: 22pt; margin: 0 0 2mm; }
+  h2 { font-size: 14pt; margin: 8mm 0 2mm; border-bottom: 2px solid #1b1f24; padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 4mm 0 1mm; break-after: avoid; }
+  .sub { color: #57606a; margin-bottom: 5mm; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f3f4f6; padding: 0 3px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 9.5pt; }
+  th { background: #1b1f24; color: #fff; text-align: left; padding: 4px 6px; }
+  td { border-bottom: 1px solid #e1e4e8; padding: 4px 6px; vertical-align: top; }
+  tr.part td { background: #f6f8fa; font-weight: 600; color: #57606a; }
+  .step { display: flex; gap: 5mm; border: 1px solid #d0d7de; border-radius: 6px; padding: 3mm; margin: 3mm 0; break-inside: avoid; }
+  .step img { width: 62mm; height: auto; max-height: 36mm; object-fit: contain; object-position: top left; border: 1px solid #e1e4e8; flex: none; }
+  .num { flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: #1b1f24; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 9pt; }
+  .num.deep { background: #0e7c86; }
+  .step p { margin: 1mm 0; }
+  .file { color: #0969da; font-family: Consolas, monospace; font-size: 9pt; }
+  .q { color: #57606a; font-style: italic; }
+  .when { display: inline-block; font-size: 8.5pt; font-weight: 600; color: #0e7c86; border: 1px solid #0e7c86; border-radius: 10px; padding: 0 6px; margin-left: 2mm; }
+  .box { border-left: 4px solid #d1242f; background: #fff5f5; padding: 2mm 4mm; margin: 3mm 0; }
+  .ok { border-left-color: #1a7f37; background: #f0fff4; }
+  .info { border-left-color: #0969da; background: #f0f6ff; }
+  .pb { break-before: page; }
+  pre { font-family: Consolas, monospace; font-size: 9pt; background: #f6f8fa; padding: 3mm; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Agora · Οδηγός ανάγνωσης</h1>
+<div class="sub">Golden Visa Greece Homes · τι διαβάζεις, με ποια σειρά και τι προσέχεις σε κάθε διάγραμμα · έκδοση 2, 11 Δεκεμβρίου 2026</div>
+
+<h2>1. Τι υπάρχει στο <code>docs/</code></h2>
+<pre>docs/
+├─ reading-guide.pdf              ← αυτό το έγγραφο
+├─ design/
+│  ├─ design.drawio               ← η πηγή: architecture v2, 17 σελίδες (00–16)
+│  ├─ architecture-v2.pdf         ← οι ίδιες 17 σελίδες σε PDF
+│  ├─ png/00-overview.png … 16-cicd-pipeline.png
+│  └─ flows/p0-flow, p1-flow, p2-flow (.drawio + .png)
+├─ analysis/
+│  ├─ agora-user-journeys.md      ← ποιος κάνει τι στην πλατφόρμα (v1.1)
+│  └─ analysis-backlog.md         ← τι πρέπει να απαντηθεί πριν από κάθε φάση
+├─ notes/guides/
+│  ├─ Agora_Developer_Handbook (.md/.pdf, v1.1 με Maven)
+│  ├─ Agora_P0 / P2 Analysis_and_Guide (.md/.pdf)
+│  └─ Agora_P1_Analysis_and_Guide.pdf (με σελίδα διορθώσεων μπροστά)
+├─ adr/                           ← ADR-0001, 0002, 0005 (μπαίνουν στα βήματα 7 και 10 της P0)
+└─ questions.md</pre>
+
+<div class="box ok"><b>Ποια έκδοση ισχύει.</b> Η μόνη έγκυρη πηγή για την αρχιτεκτονική είναι το <code>design/design.drawio</code> (architecture v2, 11 Δεκ, σελίδες 00–16). Όλα τα PNG στο <code>design/png/</code> και το <code>architecture-v2.pdf</code> είναι exports αυτού του αρχείου. Αν αλλάξεις το drawio, κάνε ξανά export (§5), αλλιώς το repo θα έχει πάλι διαγράμματα που λένε άλλα από τον κώδικα.</div>
+
+<div class="box info"><b>Τι αντικατέστησε τα παλιά (v1, 5 Δεκ).</b> Ο φάκελος <code>graphs/01 … 09</code>, τα <code>agora-app-flow</code>, <code>agora-cicd</code> και <code>agora-diagramsss</code> έδειχναν JobRunr και Hetzner/Cloudflare. Ξανασχεδιάστηκαν στο ίδιο στυλ με τις αποφάσεις της v2 ως σελίδες 05, 07 και <b>09–16</b> (eligibility spec, domain model, βάση, API, modules, frontend, tests, CI/CD). Τα παλιά αρχεία μένουν μόνο στο <code>_archive_v1/</code> του φακέλου εργασίας, όχι στο repo.</div>
+
+<h2>2. Η σειρά με μια ματιά</h2>
+<table>
+  <tr><th>#</th><th>Τι διαβάζεις</th><th>Αρχείο</th><th>Χρόνος</th></tr>
+  <tr class="part"><td colspan="4">Α · Η μεγάλη εικόνα: διάβασέ τα όλα, με τη σειρά, πριν γράψεις κώδικα</td></tr>
+  <tr><td>1</td><td>Overview: τι είναι το σύστημα, στόχοι, ADRs, κατάσταση, πώς διαβάζεται το drawio</td><td class="file">design/png/00-overview.png</td><td>10′</td></tr>
+  <tr><td>2</td><td>System context (C4 L1): χρήστες και εξωτερικά συστήματα</td><td class="file">design/png/01-system-context.png</td><td>5′</td></tr>
+  <tr><td>3</td><td>Containers (C4 L2): ένα jar, profiles api/worker, βάση, broker</td><td class="file">design/png/02-containers.png</td><td>10′</td></tr>
+  <tr><td>4</td><td>Modules (C4 L3): τα modules της Spring Modulith και τα όριά τους</td><td class="file">design/png/03-modules.png</td><td>15′</td></tr>
+  <tr><td>5</td><td>Eligibility engine: ο πυρήνας του προϊόντος</td><td class="file">design/png/04-eligibility-engine.png</td><td>15′</td></tr>
+  <tr><td>6</td><td>Η πορεία μιας αγγελίας μέχρι τη δημοσίευση</td><td class="file">design/png/05-flow-listing-to-publication.png</td><td>10′</td></tr>
+  <tr><td>7</td><td>Events και messaging: event registry, RabbitMQ, DLQ</td><td class="file">design/png/06-events-messaging.png</td><td>10′</td></tr>
+  <tr><td>8</td><td>Deployment σε AWS και CI/CD (σύνοψη)</td><td class="file">design/png/07-deployment-cicd.png</td><td>10′</td></tr>
+  <tr><td>9</td><td>Security και δεδομένα: ρόλοι, RLS, GDPR</td><td class="file">design/png/08-security-data.png</td><td>10′</td></tr>
+  <tr><td>10</td><td>User journeys: το «γιατί» πίσω από τα flows</td><td class="file">analysis/agora-user-journeys.md</td><td>30′</td></tr>
+  <tr class="part"><td colspan="4">Β · Οι φάσεις: πρώτα η ροή (PNG), μετά ο οδηγός</td></tr>
+  <tr><td>11</td><td>Φάση 0 · Setup</td><td class="file">design/flows/p0-flow.png → …P0…</td><td>—</td></tr>
+  <tr><td>12</td><td>Φάση 1 · Ανάλυση + <b>09 Eligibility spec</b></td><td class="file">design/flows/p1-flow.png → …P1… → png/09</td><td>—</td></tr>
+  <tr><td>13</td><td>Φάση 2 · Eligibility domain + <b>10 Domain model</b></td><td class="file">design/flows/p2-flow.png → …P2… → png/10</td><td>—</td></tr>
+  <tr><td>14</td><td>Analysis backlog: τι εκκρεμεί πριν από κάθε φάση</td><td class="file">analysis/analysis-backlog.md</td><td>10′</td></tr>
+  <tr class="part"><td colspan="4">Γ · Οι λεπτομέρειες: τη σελίδα τη διαβάζεις όταν φτάσεις στη φάση που τη χρειάζεται</td></tr>
+  <tr><td>15</td><td>09 Eligibility spec <span class="when">P1–P2</span></td><td class="file">design/png/09-eligibility-spec.png</td><td>20′</td></tr>
+  <tr><td>16</td><td>10 Domain model <span class="when">P2, P5</span></td><td class="file">design/png/10-domain-model.png</td><td>20′</td></tr>
+  <tr><td>17</td><td>13 Module internals <span class="when">P2 →</span></td><td class="file">design/png/13-module-internals.png</td><td>15′</td></tr>
+  <tr><td>18</td><td>15 Test plan <span class="when">κάθε φάση</span></td><td class="file">design/png/15-test-plan.png</td><td>10′</td></tr>
+  <tr><td>19</td><td>11 Database schema <span class="when">P3</span></td><td class="file">design/png/11-database-schema.png</td><td>20′</td></tr>
+  <tr><td>20</td><td>12 REST API <span class="when">P3–P5</span></td><td class="file">design/png/12-rest-api.png</td><td>15′</td></tr>
+  <tr><td>21</td><td>16 CI/CD pipeline <span class="when">P6</span></td><td class="file">design/png/16-cicd-pipeline.png</td><td>10′</td></tr>
+  <tr><td>22</td><td>14 Frontend (σχέδιο) <span class="when">P11</span></td><td class="file">design/png/14-frontend.png</td><td>10′</td></tr>
+  <tr><td>—</td><td>Developer Handbook: βιβλίο αναφοράς, όχι ανάγνωση από την αρχή ως το τέλος</td><td class="file">notes/guides/Agora_Developer_Handbook</td><td>κατά περίπτωση</td></tr>
+</table>
+<p><b>Η λογική της σειράς:</b> πρώτα από έξω προς τα μέσα (C4: context → containers → modules), μετά ο πυρήνας (eligibility), μετά τι κινείται μέσα στο σύστημα (flow, events) και στο τέλος πού τρέχει και πώς προστατεύεται. Τα journeys έρχονται μετά, για να αντιστοιχίσεις κάθε βήμα χρήστη σε module. Οι φάσεις P0 → P1 → P2 διαβάζονται χρονολογικά, πάντα <b>πρώτα η ροή, μετά ο οδηγός</b>. Οι σελίδες 09–16 είναι το «zoom» της v2: ίδιο στυλ, ένα επίπεδο πιο βαθιά. Η σειρά τους στο μέρος Γ ακολουθεί τις φάσεις που τις χρειάζονται, όχι τον αριθμό τους.</p>
+
+<h2 class="pb">3. Τα διαγράμματα αρχιτεκτονικής (v2), ένα-ένα</h2>
+<h3 style="color:#57606a">Α · Η μεγάλη εικόνα (00–08)</h3>
+
+<div class="step"><div class="num">1</div><img src="design/png/00-overview.png"><div>
+<h3>00 · Overview</h3>
+<p>Ξεκίνα από εδώ. Πέντε πλαίσια: <b>τι κάνει το σύστημα</b>, <b>quality goals με σειρά προτεραιότητας</b>, <b>constraints</b>, <b>ADRs</b> και <b>τι άλλαξε από το v1</b>. Κάτω δεξιά: κατάσταση (P0 κλείνει 13 Δεκ) και πώς διαβάζεται όλο το αρχείο, 00–16.</p>
+<p>Πρόσεξε τη σειρά των quality goals: «σωστά verdicts» και «auditability» είναι πάνω από το κόστος. Κάθε επόμενο διάγραμμα δικαιολογείται από αυτά.</p>
+<p class="q">Έλεγχος: μπορείς να πεις σε μία πρόταση γιατί φύγαμε από JobRunr και από Hetzner;</p>
+</div></div>
+
+<div class="step"><div class="num">2</div><img src="design/png/01-system-context.png"><div>
+<h3>01 · System context (C4 L1)</h3>
+<p>Το σύστημα ως ένα κουτί. Γύρω του βλέπεις τους τέσσερις ρόλους (investor, agency member, moderator, rules editor) και τα εξωτερικά συστήματα (Amazon SES, χάρτες/geocoding).</p>
+<p>Διάβασε τα βέλη ως «ποιος ζητά τι». Τα διακεκομμένα (Stripe, DeepL) έρχονται μετά το MVP. Πρόσεξε και το «Out of scope»: ο δικηγόρος δουλεύει με την ομάδα, όχι με το σύστημα.</p>
+</div></div>
+
+<div class="step"><div class="num">3</div><img src="design/png/02-containers.png"><div>
+<h3>02 · Containers (C4 L2)</h3>
+<p>Next.js web app → <code>api</code> (Spring Boot, REST/JSON) → PostgreSQL + PostGIS με RLS. Ο <code>worker</code> είναι <b>το ίδιο jar</b> με άλλο profile και παίρνει events από τον <b>RabbitMQ</b>. Τα media πάνε σε S3 + CloudFront.</p>
+<p>Αυτό είναι το ADR-0001 και το ADR-0002 σε εικόνα. Το ίδιο setup το σηκώνει τοπικά το <code>compose.yaml</code>.</p>
+</div></div>
+
+<div class="step"><div class="num">4</div><img src="design/png/03-modules.png"><div>
+<h3>03 · Modules (C4 L3)</h3>
+<p>Τα modules κάτω από το <code>com.agora</code> και πώς μιλάνε μεταξύ τους: σύγχρονα μόνο μέσω <code>api/</code>, αλλιώς με domain events. Το εσωτερικό κάθε module το δείχνει η σελίδα 13.</p>
+<p class="q">Έλεγχος: βρες ένα βέλος που αν γινόταν σύγχρονο θα έσπαγε το verify().</p>
+</div></div>
+
+<div class="step"><div class="num">5</div><img src="design/png/04-eligibility-engine.png"><div>
+<h3>04 · Eligibility engine</h3>
+<p>Αριστερά <b>μία αξιολόγηση</b>: <code>ListingFacts</code> + <code>ZoneContext</code> + <code>Ruleset</code> → <code>Evaluation</code>. Δεξιά ο <b>κύκλος ζωής του Ruleset</b> (DRAFT → APPROVED → ACTIVE → RETIRED) και τα invariants του.</p>
+<p>Είναι η επισκόπηση. Η ακριβής προδιαγραφή (κανόνες, αλγόριθμος, 15 tests) είναι στη σελίδα 09.</p>
+</div></div>
+
+<div class="step"><div class="num">6</div><img src="design/png/05-flow-listing-to-publication.png"><div>
+<h3>05 · Flow: από την αγγελία στη δημοσίευση</h3>
+<p>Sequence diagram με 12 βήματα: <code>POST /agency/listings/{id}:submit</code> → evaluate (in-process) → <b>μία transaction</b> (status + evaluation + event row) → 202 → event μέσω RabbitMQ → moderation case στον worker → approve → PUBLISHED. Είναι τα B3–B5 των journeys.</p>
+<p>Πρόσεξε το <code>alt</code>: NOT_ELIGIBLE → 422 problem+json και δεν αποθηκεύεται τίποτα. Δες και τη σημείωση για το τι γίνεται αν πέσει ο RabbitMQ.</p>
+</div></div>
+
+<div class="step"><div class="num">7</div><img src="design/png/06-events-messaging.png"><div>
+<h3>06 · Events &amp; messaging</h3>
+<p>Πώς ένα domain event γράφεται στο event publication registry (JDBC) της Spring Modulith, πώς βγαίνει στο RabbitMQ με <code>@Externalized</code>, και τι γίνεται όταν αποτυγχάνει (retries, DLQ, idempotent consumers).</p>
+</div></div>
+
+<div class="step"><div class="num">8</div><img src="design/png/07-deployment-cicd.png"><div>
+<h3>07 · Deployment (AWS) &amp; CI/CD</h3>
+<p>EC2 + RDS PostgreSQL/PostGIS + S3/CloudFront στο eu-central-1 (ADR-0006) και το pipeline σε σύνοψη. Το branch protection θέλει GitHub Pro σε private repo, αλλιώς τηρείται με πειθαρχία (D-7). Η αναλυτική εκδοχή είναι η σελίδα 16.</p>
+</div></div>
+
+<div class="step"><div class="num">9</div><img src="design/png/08-security-data.png"><div>
+<h3>08 · Security &amp; data</h3>
+<p>Ρόλοι και άδειες: το <code>RULES_EDIT</code> είναι ξεχωριστό από τον moderator, με four-eyes. Επίσης tenant isolation με Row-Level Security και ποια προσωπικά δεδομένα κρατάμε (GDPR). Υλοποιείται από την P7.</p>
+</div></div>
+
+<h3 class="pb" style="color:#0e7c86">Γ · Οι λεπτομέρειες (09–16), με τη σειρά των φάσεων</h3>
+
+<div class="step"><div class="num deep">15</div><img src="design/png/09-eligibility-spec.png"><div>
+<h3>09 · Eligibility spec <span class="when">P1–P2</span></h3>
+<p>Η προδιαγραφή που γράφεις στην P1 και υλοποιείς στην P2: οι 5 τύποι κανόνων (sealed <code>RuleParams</code>), η προτεραιότητα των verdicts, ένα reference ruleset με <code>Selector</code> <code>Any</code>/<code>Exactly</code>, το συμβόλαιο του evaluator, ο αλγόριθμος σε 8 βήματα, ο <b>πίνακας των 15 boundary tests</b> (με στήλη <code>ZoneContext</code>), τα flags με τα κατώφλια, ο κύκλος ζωής και τα invariants του ruleset και οι υποθέσεις Υ1–Υ6 με «TBD P1».</p>
+<p class="q">Έλεγχος: για το test #15, ποια μέθοδος αποφασίζει ποιο ruleset ισχύει; (<code>RulesetCatalog.activeOn</code>, όχι ο evaluator.)</p>
+</div></div>
+
+<div class="step"><div class="num deep">16</div><img src="design/png/10-domain-model.png"><div>
+<h3>10 · Domain model <span class="when">P2, P5</span></h3>
+<p>Ubiquitous language, τα aggregates ανά module (Listings, Eligibility, Moderation, Agencies, Leads) ως κλάσεις, ποιο invariant προστατεύει ποιο aggregate, και οι κανόνες: αναφορά σε άλλο aggregate μόνο με ID, ποτέ με αντικείμενο.</p>
+</div></div>
+
+<div class="step"><div class="num deep">17</div><img src="design/png/13-module-internals.png"><div>
+<h3>13 · Module internals <span class="when">P2 →</span></h3>
+<p>Μέσα σε κάθε module: web → application → domain ← infrastructure (ports &amp; adapters), οι 9 κάρτες modules με σύγχρονες κλήσεις και events, η διάταξη των packages, γιατί η JPA entity δεν είναι το domain object, και τα profiles <code>api</code>/<code>worker</code>. Το <code>ModularityTests</code> ελέγχει αυτά τα όρια.</p>
+</div></div>
+
+<div class="step"><div class="num deep">18</div><img src="design/png/15-test-plan.png"><div>
+<h3>15 · Test plan <span class="when">κάθε φάση</span></h3>
+<p>Η πυραμίδα (domain unit → slice → <code>*IT</code> με Testcontainers → E2E), suites ανά module, τι τρέχει στο CI σήμερα και τι έρχεται σε ποια φάση, τα E2E J1–J9 και τα quality gates.</p>
+</div></div>
+
+<div class="step"><div class="num deep">19</div><img src="design/png/11-database-schema.png"><div>
+<h3>11 · Database schema <span class="when">P3</span></h3>
+<p>Ένα schema ανά module, όλοι οι κρίσιμοι πίνακες (μαζί με <code>municipality</code> και <code>ruleset_zone_member</code>: ζώνες ως λίστα δήμων, ADR-0003), τα constraints που κουβαλούν επιχειρηματικούς κανόνες, οι πολιτικές RLS, η σειρά των Flyway migrations V1–V7 και η διατήρηση δεδομένων.</p>
+</div></div>
+
+<div class="step"><div class="num deep">20</div><img src="design/png/12-rest-api.png"><div>
+<h3>12 · REST API <span class="when">P3–P5</span></h3>
+<p>Τα endpoints ανά κοινό: public (μέσω CloudFront), agency (<code>:submit</code> → 202/422, presigned S3 upload), moderation, rules (<code>RULES_EDIT</code>), admin. Επίσης οι συμβάσεις, το problem+json, οι κωδικοί κατάστασης, τα rate limits με Bucket4j και ένα πλήρες παράδειγμα request.</p>
+</div></div>
+
+<div class="step"><div class="num deep">21</div><img src="design/png/16-cicd-pipeline.png"><div>
+<h3>16 · CI/CD pipeline <span class="when">P6</span></h3>
+<p>Τρεις λωρίδες: developer, <b>CI</b> (συνεχής γραμμή: υπάρχει σήμερα στο <code>build.yml</code>, M1) και <b>CD</b> (διακεκομμένη: έρχεται στην P6, με Trivy → ECR → staging μέσω SSM → smoke → έγκριση → prod → health check / rollback). Επάνω οι κανόνες πρόσβασης (OIDC, SSM, branch protection).</p>
+</div></div>
+
+<div class="step"><div class="num deep">22</div><img src="design/png/14-frontend.png"><div>
+<h3>14 · Frontend (σχέδιο) <span class="when">P11</span></h3>
+<p>Sitemap ανά ομάδα routes, βασικά components, i18n (el/en στο MVP), state και απόδοση μέσω CloudFront/S3. Είναι σχέδιο: θα ξαναγραφτεί όταν φτάσεις στην P11.</p>
+</div></div>
+
+<h2 class="pb">4. Τα υπόλοιπα έγγραφα</h2>
+
+<div class="step"><div class="num">10</div><div>
+<h3>User journeys · <span class="file">analysis/agora-user-journeys.md</span></h3>
+<p>Investor (A1–A5), agency (B1–B5), moderator/admin, partner lawyer, system journeys. Διάβασέ το <b>με το 05 και το 03 ανοιχτά</b>: για κάθε βήμα, σε ποιο module πέφτει; Η έκδοση 1.1 ακολουθεί την υποδομή της v2 (CloudFront/S3, RabbitMQ, ShedLock). Τα billing, XML import, saved searches και partner lawyers είναι <b>μετά το MVP</b>.</p>
+</div></div>
+
+<div class="step"><div class="num">11</div><img src="design/flows/p0-flow.png"><div>
+<h3>Φάση 0 · Setup</h3>
+<p>Πρώτα το <span class="file">design/flows/p0-flow.png</span>: Α τοπικό περιβάλλον, Β εφαρμογή και CI, Γ αποφάσεις και design. Οι ρόμβοι είναι gates. Μετά το <span class="file">notes/guides/Agora_P0_Setup_Analysis_and_Guide</span>.</p>
+<p>Τα βήματα 1–6 έχουν γίνει (βλ. git log). Τα βήματα 8–9 (design docs στο repo, drawio v2 με σελίδες 00–16) καλύπτονται από αυτόν τον φάκελο. Μένουν τα ADR-0001/0002/0005 στο <code>docs/adr/</code>.</p>
+</div></div>
+
+<div class="step"><div class="num">12</div><img src="design/flows/p1-flow.png"><div>
+<h3>Φάση 1 · Ανάλυση</h3>
+<p>Πρώτα η ροή, μετά το <span class="file">notes/guides/Agora_P1_Analysis_and_Guide.pdf</span>. <b>Διάβασε πρώτα τη σελίδα διορθώσεων</b> στην αρχή του PDF: ο οδηγός γράφει «σελίδα 03», που στη v2 είναι η <b>σελίδα 09</b>. Το παραδοτέο της φάσης είναι τα πεδία του <code>ListingFacts</code> και η σελίδα 09 = <code>eligibility.md</code>.</p>
+</div></div>
+
+<div class="step"><div class="num">13</div><img src="design/flows/p2-flow.png"><div>
+<h3>Φάση 2 · Eligibility domain</h3>
+<p>Πρώτα η ροή, μετά το <span class="file">notes/guides/Agora_P2_Analysis_and_Guide</span>. Κράτα ανοιχτές τις σελίδες <b>09</b> (spec, 15 tests) και <b>10</b> (domain model): ο οδηγός τις υλοποιεί βήμα-βήμα με TDD.</p>
+</div></div>
+
+<div class="step"><div class="num">14</div><div>
+<h3>Analysis backlog · <span class="file">analysis/analysis-backlog.md</span></h3>
+<p>Τα ερωτήματα που πρέπει να απαντηθούν πριν από κάθε φάση, με έτοιμες λίστες για δικηγόρο και λογιστή. Ξαναδιάβασέ το στην αρχή κάθε φάσης.</p>
+</div></div>
+
+<div class="step"><div class="num">—</div><div>
+<h3>Developer Handbook · <span class="file">notes/guides/Agora_Developer_Handbook</span></h3>
+<p>Βιβλίο αναφοράς για Java 25, DDD, testing, Spring, PostGIS και Flyway. Το ανοίγεις στην ενότητα που σου δείχνει ο οδηγός της φάσης. Η έκδοση 1.1 έχει τις ενότητες build/CI (§1.2–1.4, 1.7, 1.9, παράρτημα) σε <b>Maven</b> και παραπομπές στις σελίδες της v2.</p>
+<p><b>Προσοχή:</b> το §1.3 βάζει Spring Security από την αρχή, ενώ η απόφαση D-3 της P0 τη μεταθέτει στην P7.</p>
+</div></div>
+
+<h2>5. Κανόνες για να μη ξαναπαλιώσουν τα διαγράμματα</h2>
+<table>
+  <tr><th>Όταν…</th><th>…κάνεις</th></tr>
+  <tr><td>αλλάζει μια απόφαση (ADR)</td><td>ενημερώνεις τον πίνακα ADRs στη σελίδα 00 και τη σελίδα που επηρεάζεται</td></tr>
+  <tr><td>αλλάζεις το <code>design.drawio</code></td><td>κάνεις export όλες τις σελίδες στο <code>design/png/</code> με τα ίδια ονόματα (00-… έως 16-…) και ξαναβγάζεις το <code>architecture-v2.pdf</code></td></tr>
+  <tr><td>προστίθεται νέα σελίδα</td><td>της δίνεις τον επόμενο αριθμό (17-…), την προσθέτεις στο «How to read» της σελίδας 00 και στον πίνακα της §2</td></tr>
+  <tr><td>αλλάζει ο αριθμός μιας σελίδας</td><td>ψάχνεις «σελίδα NN» σε όλα τα <code>.md</code> και στα flows</td></tr>
+  <tr><td>κάτι δεν είναι ακόμα γνωστό</td><td>γράφεις «TBD P1» και όχι μια εικασία</td></tr>
+</table>
+<p class="q">Export από τη γραμμή εντολών (Windows):<br>
+<code>"C:\Program Files\draw.io\draw.io.exe" -x -f png --scale 2 -p &lt;σελίδα από 1&gt; -o docs\design\png\NN-name.png docs\design\design.drawio</code><br>
+<code>"C:\Program Files\draw.io\draw.io.exe" -x -f pdf -a -o docs\design\architecture-v2.pdf docs\design\design.drawio</code></p>
+
+</body>
+</html>
