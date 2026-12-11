@@ -81,7 +81,7 @@
 
 ## 7. Τεχνικές αποφάσεις (ADR)
 
-- [ ] 🧑‍💻 ADR-0001 Modular monolith με Spring Modulith
+- [x] 🧑‍💻 ADR-0001 Modular monolith με Spring Modulith (accepted 11 Δεκ 2026, `docs/adr/0001-modular-monolith.md`)
 - [ ] 🧑‍💻 ADR-0002 **RabbitMQ για ασύγχρονα events μεταξύ api και worker· αφαίρεση του JobRunr** (πρόταση στο handbook, κεφ. 14· η απόφαση εφαρμόζεται ήδη στο design v2, μένει το κείμενο στο `docs/adr/`)
 - [ ] 🧑‍💻 ADR-0003 Ζώνες ως λίστα δήμων ανά ruleset
 - [ ] 🧑‍💻 ADR-0004 IDs: UUIDv7 που δημιουργούνται στο domain
